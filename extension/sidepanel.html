@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>&#20250;&#35441;&#12450;&#12489;&#12496;&#12452;&#12470;&#12540;</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f8fc;
+      --card: #ffffff;
+      --line: #d9e1eb;
+      --text: #1a2737;
+      --muted: #5c7088;
+      --good: #1b8a54;
+      --bad: #c24545;
+      --chip: #eef3fb;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      height: 100%;
+    }
+    .wrap {
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      box-sizing: border-box;
+      min-height: 100%;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .status.ok {
+      color: var(--good);
+    }
+    .status.ng {
+      color: var(--bad);
+    }
+    .subhead {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .list {
+      display: grid;
+      gap: 6px;
+      max-height: 260px;
+      overflow: auto;
+    }
+    .line {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      background: #fff;
+      word-break: break-word;
+    }
+    .line.me {
+      border-left: 4px solid #5cb386;
+    }
+    .line.peer {
+      border-left: 4px solid #6e93d6;
+    }
+    .line.partial {
+      opacity: 0.7;
+    }
+    .suggestions {
+      display: grid;
+      gap: 7px;
+    }
+    .sbtn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+    .sbtn:hover {
+      background: #f8fbff;
+    }
+    .k {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .t {
+      display: block;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <div class="head">
+        <div class="title">&#20250;&#35441;&#12450;&#12489;&#12496;&#12452;&#12470;&#12540;</div>
+        <div id="backendStatus" class="status ng">&#12496;&#12483;&#12463;&#12456;&#12531;&#12489;: &#20999;&#26029;</div>
+      </div>
+      <div class="subhead">
+        <div id="modeChip" class="chip">&#12514;&#12540;&#12489;: &#20250;&#35696;</div>
+        <div id="streamChip" class="chip">&#37197;&#20449;: ON</div>
+        <div id="micPermChip" class="chip">&#12510;&#12452;&#12463;&#27177;&#38480;: &#26410;&#30906;&#35469;</div>
+        <div id="micChip" class="chip">&#12510;&#12452;&#12463;: OFF</div>
+        <div id="peerChip" class="chip">&#30456;&#25163;&#38899;&#22768;: OFF</div>
+      </div>
+      <div id="panelStatus" class="hint">&#21463;&#20449;&#24453;&#27231;&#20013;</div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <div class="title">&#23383;&#24149;</div>
+      </div>
+      <div id="transcriptList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <div class="title">&#27425;&#12398;&#19968;&#35328;&#20505;&#35036;</div>
+      </div>
+      <div id="suggestions" class="suggestions"></div>
+      <div class="hint">Alt+1/2/3 &#12391;&#12467;&#12500;&#12540;</div>
+    </section>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

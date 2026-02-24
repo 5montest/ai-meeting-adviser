@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "\u4f1a\u8a71\u30a2\u30c9\u30d0\u30a4\u30b6\u30fc \u30b5\u30a4\u30c9\u30d1\u30cd\u30eb",
+  "description": "\u4f1a\u8b70\u4e2d\u306b\u30ed\u30fc\u30ab\u30eb\u5b57\u5e55\u3068\u767a\u8a00\u5019\u88dc\u3092\u53f3\u5074\u306e\u30b5\u30a4\u30c9\u30d1\u30cd\u30eb\u306b\u8868\u793a\u3057\u307e\u3059\u3002",
+  "version": "0.1.0",
+  "permissions": ["tabs", "storage", "sidePanel", "tabCapture"],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:8765/*",
+    "ws://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "\u4f1a\u8a71\u30a2\u30c9\u30d0\u30a4\u30b6\u30fc\u3092\u958b\u304f"
+  }
+}
